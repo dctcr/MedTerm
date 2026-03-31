@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>MedTerm - Expand</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 24px;
+        max-width: 900px;
+      }
+      .err {
+        color: #b00020;
+        margin: 12px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 16px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href="/">← Home</a> | <a href="/refs">Refs</a></p>
+    <h2>Expand</h2>
+
+    {{if .Error}}
+    <div class="err">{{.Error}}</div>
+    {{end}}
+
+    <p>
+      <strong>ValueSet:</strong> <code>{{.Target}}</code> &nbsp;
+      <strong>Filter:</strong> <code>{{.Filter}}</code>
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>System</th>
+          <th>Code</th>
+          <th>Display</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Concepts}}
+        <tr>
+          <td><code>{{.System}}</code></td>
+          <td>
+            <a
+              href="/concept?system={{.System | urlquery}}&code={{.Code | urlquery}}"
+              ><code>{{.Code}}</code></a
+            >
+          </td>
+          <td>{{.Display}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </body>
+</html>

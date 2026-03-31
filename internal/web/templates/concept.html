@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>MedTerm - Concept</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 24px;
+        max-width: 900px;
+      }
+      .err {
+        color: #b00020;
+        margin: 12px 0;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      textarea {
+        width: 100%;
+        min-height: 160px;
+        padding: 10px;
+        font-size: 14px;
+      }
+      button {
+        padding: 10px 14px;
+        font-size: 14px;
+        margin-top: 8px;
+      }
+      .meta {
+        opacity: 0.75;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      <a href="javascript:history.back()">← Back</a> | <a href="/">Home</a> |
+      <a href="/refs">Refs</a>
+    </p>
+    <h2>Concept</h2>
+
+    {{if .Error}}
+    <div class="err">{{.Error}}</div>
+    {{end}}
+
+    <p>
+      <strong>System:</strong> <code>{{.System}}</code><br />
+      <strong>Code:</strong> <code>{{.Code}}</code>
+    </p>
+
+    <p>
+      <strong>Display:</strong> {{.Display}}<br />
+      <strong>Definition:</strong> {{.Definition}}
+    </p>
+
+    <hr />
+
+    <h3>Note</h3>
+    {{if .HasNote}}
+    <div class="meta">Last updated: {{.UpdatedAt}}</div>
+    {{end}}
+
+    <form method="POST" action="/note">
+      <input type="hidden" name="system" value="{{.System}}" />
+      <input type="hidden" name="code" value="{{.Code}}" />
+      <textarea name="text" placeholder="Write your note here...">
+{{.NoteText}}</textarea
+      >
+      <div><button type="submit">Save note</button></div>
+    </form>
+  </body>
+</html>
